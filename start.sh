@@ -1,8 +1,9 @@
 #!/bin/sh
 
 # Un volume peut masquer les dossiers et droits préparés dans l'image
-mkdir -p /data/photo
-chown -R node:node /data
+mkdir -p /app/data/photo
+touch /app/data/token.txt
+chown -R node:node /app/data
 
 # Lance NestJS et nginx ; si l'un s'arrête, le conteneur s'arrête
 su-exec node node dist/main.js &
