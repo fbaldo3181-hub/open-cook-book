@@ -2,16 +2,31 @@
 
 ## Pre-requisites
 
-- Postgresql Database (v18+ recommended)
 - NodeJS (v24+ recommended)
+
+## Install
+
+```sh
+cd server
+npm i
+```
+
+```sh
+cd ocb-front
+npm i
+```
 
 ## Run locally
 
 ```sh
-
 # Start server
 cd server
 npm run start:dev
+```
+
+```sh
+cd ocb-front
+npm run dev
 ```
 
 ## Migrations
