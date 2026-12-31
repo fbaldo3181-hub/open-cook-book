@@ -4,26 +4,25 @@
 FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend-build
 WORKDIR /app
 COPY ocb-front/package*.json ./
-# RUN npm ci
+RUN npm ci
 COPY ocb-front/ ./
 ENV VITE_API_URL=/api
-# RUN npm run build
+RUN npm run build
 
 # --- Build du backend ---
 FROM node:24-alpine AS backend-build
 WORKDIR /app
 COPY server/package*.json ./
-# RUN npm ci
+RUN npm ci
 COPY server/ ./
-# RUN npm run build
+RUN npm run build
 
 # --- Dépendances de production du backend ---
 FROM node:24-alpine AS backend-deps
 WORKDIR /app
 COPY server/package*.json ./
 COPY server/drizzle ./drizzle
-# RUN npm ci --omit=dev
-
+RUN npm ci --omit=dev
 # --- Image finale ---
 FROM node:24-alpine
 RUN apk add --no-cache nginx su-exec tini
