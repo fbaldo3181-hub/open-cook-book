@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* import Flowbite Vue styles */
+@import "flowbite-vue/index.css";
+
+/* generate the utility classes Flowbite Vue's components use */
+@import "flowbite-vue/tailwind.css";
+
+/* optional: Flowbite's theme and form styles for your own inputs */
+@import "flowbite/src/themes/default.css";
+@plugin "flowbite/plugin";
+
+/* class-based dark mode, as Flowbite uses */
+@custom-variant dark (&:where(.dark, .dark *));

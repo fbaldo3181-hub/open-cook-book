@@ -1,0 +1,48 @@
+# open-cook-book
+
+## Pre-requisites
+
+- Postgresql Database (v18+ recommended)
+- NodeJS (v24+ recommended)
+
+## Run locally
+
+```sh
+
+# Start server
+cd server
+npm run start:dev
+```
+
+## Migrations
+
+`npx drizzle-kit generate --config ./drizzle.config.ts`
+
+## Deployment
+
+### Build image
+
+```sh
+docker buildx .
+```
+
+### Build for other platefomrs
+
+```sh
+docker run --privileged --rm tonistiigi/binfmt --install arm64
+docker buildx build . --platform linux/arm64 -t open-cook-book:dev --load
+docker run open-cook-book -v recettes-data:/data
+```
+
+### Deploy with Docker Compose
+
+```yaml
+services:
+  open-cook-book:
+    container_name: open_cook_book
+    image: open-cook-book/open-cook-book:dev
+    network_mode: host
+    volumes:
+      - /volume1/Docker/open-cook-book/data:/data
+    restart: unless-stopped
+```
