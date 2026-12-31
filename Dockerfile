@@ -31,7 +31,7 @@ RUN mkdir -p /data/photo && chown -R node:node /data
 ENV NODE_ENV=production PORT=3000
 WORKDIR /app
 
-COPY --from=backend-build  /app/node_modules ./node_modules
+COPY --from=backend-deps  /app/node_modules ./node_modules
 COPY --from=backend-build /app/dist ./dist
 COPY --from=backend-build /app/package.json ./
 COPY --from=backend-build /app/drizzle ./drizzle
