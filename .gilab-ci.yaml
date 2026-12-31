@@ -1,0 +1,36 @@
+include:
+  - component: $CI_SERVER_FQDN/to-be-continuous/node/gitlab-ci-node@5.5.1
+    inputs:
+      image: "docker.io/library/node:24-alpine"
+      lint-enabled: true
+      build-args: "run build"
+      # Lancé par node-build : ignoré tant qu'aucun script "test:ci" n'existe
+      test-args: "run test:ci --if-present"
+      # Jobs non demandés (à réactiver au besoin)
+      audit-disabled: true
+      outdated-disabled: true
+      semgrep-disabled: true
+      sbom-disabled: true
+
+  - component: $CI_SERVER_FQDN/to-be-continuous/docker/gitlab-ci-docker@9.1.0
+    inputs:
+      build-tool: "buildah"
+      build-args: "--platform linux/arm64"
+      # Versions des paquets apk non figées
+      hadolint-args: "--ignore DL3018"
+      # Demande Docker-in-Docker et un HEALTHCHECK dans le Dockerfile
+      healthcheck-disabled: true
+      # Images dans le registry GitLab du projet
+      snapshot-image: "$CI_REGISTRY_IMAGE/snapshot:$CI_COMMIT_REF_SLUG"
+      release-image: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
+      # Ajoute "latest" lors d'un tag Git au format 1.2.3
+      release-extra-tags: "latest"
+
+# Chaque job Node est exécuté une fois par application
+.node-base:
+  parallel:
+    matrix:
+      - NODE_PROJECT_DIR: ["ocb-front", "backend"]
+
+.docker-base:
+  tags: [saas-linux-small-arm64]
