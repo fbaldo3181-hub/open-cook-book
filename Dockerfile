@@ -23,6 +23,7 @@ WORKDIR /app
 COPY server/package*.json ./
 COPY server/drizzle ./drizzle
 RUN npm ci --omit=dev
+
 # --- Image finale ---
 FROM node:24-alpine
 RUN apk add --no-cache nginx su-exec tini
