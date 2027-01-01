@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Home",
+    "newRecipe": "New recipe",
+    "language": "Language"
+  },
+  "home": {
+    "title": "What are we cooking?",
+    "count": "{count} saved recipe | {count} saved recipes",
+    "subtitle": "Your recipe book",
+    "search": "Search for a recipe",
+    "results": "Search results",
+    "latest": "Latest recipes",
+    "addedOn": "Added on {date}",
+    "noResults": "No matching recipe. Try another word.",
+    "empty": "No recipes yet. Create the first one with the button above."
+  },
+  "common": {
+    "retry": "Try again"
+  },
+  "create": {
+    "title": "New recipe",
+    "reading": "Reading the screenshot and creating the recipe…",
+    "instructions": "Drop, choose or paste (Ctrl+V) a screenshot. 5 MB maximum.",
+    "manual": "Enter the recipe manually",
+    "click": "Click to choose",
+    "drag": "or drag and drop"
+  },
+  "edit": {
+    "title": "Edit recipe",
+    "name": "Title",
+    "preparationTime": "Preparation (min)",
+    "cookingTime": "Cooking (min)",
+    "ingredients": "Ingredients",
+    "quantity": "Quantity",
+    "qty": "Qty",
+    "unit": "Unit",
+    "ingredient": "Ingredient",
+    "removeIngredient": "Remove ingredient",
+    "addIngredient": "Add an ingredient",
+    "steps": "Steps (one per line)",
+    "save": "Save recipe",
+    "cancel": "Cancel"
+  },
+  "view": {
+    "back": "Back to home",
+    "showPhoto": "Show photo {number}",
+    "addPhoto": "Add a photo",
+    "difficulty": "Difficulty: {level}",
+    "preparation": "Preparation",
+    "cooking": "Cooking",
+    "total": "Total",
+    "noIngredients": "No ingredients yet.",
+    "noSteps": "No steps yet."
+  },
+  "errors": {
+    "loadHome": "Could not load the recipes. Check that the API is running.",
+    "search": "The search failed. Try again.",
+    "imageSize": "Choose an image of 5 MB or less.",
+    "create": "The recipe could not be created. Try again.",
+    "loadRecipe": "Could not load this recipe.",
+    "missingTitle": "Give the recipe a title.",
+    "save": "Saving failed. Your entries have been kept.",
+    "imagesSize": "Choose images of 5 MB or less.",
+    "upload": "The photo could not be added."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} of {name}",
+    "withUnitElided": "{amount} {unit} of {name}"
+  }
+}

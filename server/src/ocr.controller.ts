@@ -4,15 +4,17 @@ import {
   InternalServerErrorException,
   Logger,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
-import { RecipeService } from './recipe/recipe.service.js';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseRecipe } from './recipe/recipe.parser.js';
+import type { Language } from './recipe/languages.js';
+import { RecipeService } from './recipe/recipe.service.js';
 import { ImageToTextService } from './services/image-to-text/image-to-text.service.js';
 import { RecipeDto } from './dto/recipe.dto.js';
 import { EXTENSIONS } from './constants.js';
@@ -31,7 +33,7 @@ export class OcrController {
       limits: { fileSize: 10 * 1024 * 1024, files: 1 },
     }),
   )
-  async extractText(@UploadedFile() file?: Express.Multer.File) {
+  async extractText(@UploadedFile() file?: Express.Multer.File, @Query('lang') language?: Language) {
     if (!file) {
       throw new BadRequestException('Aucun fichier reçu (champ "image")');
     }
@@ -49,8 +51,8 @@ export class OcrController {
       const path = join(dir, `image${extension}`);
       await writeFile(path, file.buffer);
 
-      const page = await this.ocrService.convertImageToText(path);
-      dto = parseRecipe(page);
+      const page = await this.ocrService.convertImageToText(path, language);
+      dto = parseRecipe(page, language);
     } catch (error) {
       console.error(error);
       Logger.error((error as Error).message);

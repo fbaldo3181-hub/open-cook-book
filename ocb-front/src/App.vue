@@ -2,6 +2,15 @@
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import { FwbButton, FwbNavbar, FwbNavbarCollapse, FwbNavbarLink, FwbNavbarLogo } from 'flowbite-vue'
 
+import { useI18n } from 'vue-i18n'
+import { LOCALES, setLocale, type Locale } from '@/i18n'
+
+const { t, locale } = useI18n()
+
+function changeLocale(event: Event) {
+  setLocale((event.target as HTMLSelectElement).value as Locale)
+}
+
 const route = useRoute()
 const router = useRouter()
 </script>
@@ -22,12 +31,24 @@ const router = useRouter()
             link="/"
             :is-active="route.name === 'home'"
           >
-            Accueil
+            {{ t('nav.home') }}
           </FwbNavbarLink>
         </FwbNavbarCollapse>
       </template>
       <template #right-side>
-        <FwbButton color="green" @click="router.push({ name: 'recipe-create' })">Créer une recette</FwbButton>
+        <div class="flex items-center gap-3">
+          <select
+            :value="locale"
+            :aria-label="t('nav.language')"
+            class="rounded-lg border-gray-300 bg-white py-2 text-sm dark:border-gray-600 dark:bg-gray-800"
+            @change="changeLocale"
+          >
+            <option v-for="(name, code) in LOCALES" :key="code" :value="code">{{ name }}</option>
+          </select>
+          <FwbButton color="green" @click="router.push({ name: 'recipe-create' })">
+            {{ t('nav.newRecipe') }}
+          </FwbButton>
+        </div>
       </template>
     </FwbNavbar>
 

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '@/HomeView.vue'
+import HomeView from '@/views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -8,23 +8,23 @@ const router = createRouter({
     {
       path: '/recipes/new',
       name: 'recipe-create',
-      component: () => import('@/RecipeCreate.vue'),
+      component: () => import('@/views/RecipeCreate.vue'),
     },
     {
       path: '/recipes/new/manual',
       name: 'recipe-new-manual',
-      component: () => import('@/RecipeEdit.vue'),
+      component: () => import('@/views/RecipeEdit.vue'),
     },
     {
       path: '/recipes/:id/edit',
       name: 'recipe-edit',
-      component: () => import('@/RecipeEdit.vue'),
+      component: () => import('@/views/RecipeEdit.vue'),
       props: true,
     },
     {
       path: '/recipes/:id',
       name: 'recipe',
-      component: () => import('@/RecipeView.vue'),
+      component: () => import('@/views/RecipeView.vue'),
       props: true,
     },
     { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },

@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Home",
+    "newRecipe": "Nieuw recept",
+    "language": "Taal"
+  },
+  "home": {
+    "title": "Wat gaan we koken?",
+    "count": "{count} opgeslagen recept | {count} opgeslagen recepten",
+    "subtitle": "Je receptenboek",
+    "search": "Zoek een recept",
+    "results": "Zoekresultaten",
+    "latest": "Laatst toegevoegde recepten",
+    "addedOn": "Toegevoegd op {date}",
+    "noResults": "Geen recept gevonden. Probeer een ander woord.",
+    "empty": "Nog geen recepten. Maak het eerste met de knop bovenaan."
+  },
+  "common": {
+    "retry": "Opnieuw proberen"
+  },
+  "create": {
+    "title": "Nieuw recept",
+    "reading": "Schermafbeelding lezen en recept aanmaken…",
+    "instructions": "Sleep, kies of plak (Ctrl+V) een schermafbeelding. Maximaal 5 MB.",
+    "manual": "Recept handmatig invoeren",
+    "click": "Klik om te kiezen",
+    "drag": "of sleep hierheen"
+  },
+  "edit": {
+    "title": "Recept bewerken",
+    "name": "Titel",
+    "preparationTime": "Voorbereiding (min)",
+    "cookingTime": "Kooktijd (min)",
+    "ingredients": "Ingrediënten",
+    "quantity": "Hoeveelheid",
+    "qty": "Aantal",
+    "unit": "Eenheid",
+    "ingredient": "Ingrediënt",
+    "removeIngredient": "Ingrediënt verwijderen",
+    "addIngredient": "Ingrediënt toevoegen",
+    "steps": "Stappen (één per regel)",
+    "save": "Recept opslaan",
+    "cancel": "Annuleren"
+  },
+  "view": {
+    "back": "Terug naar home",
+    "showPhoto": "Foto {number} tonen",
+    "addPhoto": "Foto toevoegen",
+    "difficulty": "Moeilijkheid: {level}",
+    "preparation": "Voorbereiding",
+    "cooking": "Koken",
+    "total": "Totaal",
+    "noIngredients": "Geen ingrediënten ingevuld.",
+    "noSteps": "Geen stappen ingevuld."
+  },
+  "errors": {
+    "loadHome": "De recepten konden niet worden geladen. Controleer of de API draait.",
+    "search": "Zoeken mislukt. Probeer opnieuw.",
+    "imageSize": "Kies een afbeelding van maximaal 5 MB.",
+    "create": "Aanmaken mislukt. Probeer opnieuw.",
+    "loadRecipe": "Dit recept kon niet worden geladen.",
+    "missingTitle": "Geef het recept een titel.",
+    "save": "Opslaan mislukt. Je invoer is bewaard.",
+    "imagesSize": "Kies afbeeldingen van maximaal 5 MB.",
+    "upload": "De foto kon niet worden toegevoegd."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} u",
+    "hoursMinutes": "{h} u {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}

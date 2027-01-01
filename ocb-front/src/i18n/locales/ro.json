@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Acasă",
+    "newRecipe": "Rețetă nouă",
+    "language": "Limbă"
+  },
+  "home": {
+    "title": "Ce gătim?",
+    "count": "{count} rețetă salvată | {count} rețete salvate | {count} de rețete salvate",
+    "subtitle": "Cartea ta de rețete",
+    "search": "Caută o rețetă",
+    "results": "Rezultatele căutării",
+    "latest": "Ultimele rețete adăugate",
+    "addedOn": "Adăugată la {date}",
+    "noResults": "Nicio rețetă nu corespunde. Încearcă alt cuvânt.",
+    "empty": "Încă nu există rețete. Creează prima cu butonul de sus."
+  },
+  "common": {
+    "retry": "Încearcă din nou"
+  },
+  "create": {
+    "title": "Rețetă nouă",
+    "reading": "Se citește captura și se creează rețeta…",
+    "instructions": "Trage, alege sau lipește (Ctrl+V) o captură de ecran. Maximum 5 MB.",
+    "manual": "Scrie rețeta manual",
+    "click": "Apasă pentru a alege",
+    "drag": "sau trage și plasează"
+  },
+  "edit": {
+    "title": "Editează rețeta",
+    "name": "Titlu",
+    "preparationTime": "Preparare (min)",
+    "cookingTime": "Gătire (min)",
+    "ingredients": "Ingrediente",
+    "quantity": "Cantitate",
+    "qty": "Cant.",
+    "unit": "Unitate",
+    "ingredient": "Ingredient",
+    "removeIngredient": "Șterge ingredientul",
+    "addIngredient": "Adaugă un ingredient",
+    "steps": "Pași (unul pe rând)",
+    "save": "Salvează rețeta",
+    "cancel": "Anulează"
+  },
+  "view": {
+    "back": "Înapoi la pagina principală",
+    "showPhoto": "Arată fotografia {number}",
+    "addPhoto": "Adaugă o fotografie",
+    "difficulty": "Dificultate: {level}",
+    "preparation": "Preparare",
+    "cooking": "Gătire",
+    "total": "Total",
+    "noIngredients": "Niciun ingredient adăugat.",
+    "noSteps": "Niciun pas adăugat."
+  },
+  "errors": {
+    "loadHome": "Rețetele nu au putut fi încărcate. Verifică dacă API-ul funcționează.",
+    "search": "Căutarea a eșuat. Încearcă din nou.",
+    "imageSize": "Alege o imagine de cel mult 5 MB.",
+    "create": "Crearea a eșuat. Încearcă din nou.",
+    "loadRecipe": "Această rețetă nu a putut fi încărcată.",
+    "missingTitle": "Dă un titlu rețetei.",
+    "save": "Salvarea a eșuat. Datele introduse au fost păstrate.",
+    "imagesSize": "Alege imagini de cel mult 5 MB.",
+    "upload": "Fotografia nu a putut fi adăugată."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} de {name}",
+    "withUnitElided": "{amount} {unit} de {name}"
+  }
+}

@@ -61,3 +61,9 @@ services:
       - /volume1/Docker/open-cook-book/data:/data
     restart: unless-stopped
 ```
+
+## OCR
+
+ocb is using scribe.js for image-to-text recognition
+
+More information [here](https://github.com/scribeocr/scribe.js/blob/master/docs/guide.md)

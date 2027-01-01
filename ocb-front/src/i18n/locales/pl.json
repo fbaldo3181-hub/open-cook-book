@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "newRecipe": "Nowy przepis",
+    "language": "Język"
+  },
+  "home": {
+    "title": "Co dziś gotujemy?",
+    "count": "{count} zapisany przepis | {count} zapisane przepisy | {count} zapisanych przepisów",
+    "subtitle": "Twoja książka kucharska",
+    "search": "Szukaj przepisu",
+    "results": "Wyniki wyszukiwania",
+    "latest": "Ostatnio dodane przepisy",
+    "addedOn": "Dodano {date}",
+    "noResults": "Brak pasujących przepisów. Spróbuj innego słowa.",
+    "empty": "Nie ma jeszcze przepisów. Utwórz pierwszy przyciskiem u góry."
+  },
+  "common": {
+    "retry": "Spróbuj ponownie"
+  },
+  "create": {
+    "title": "Nowy przepis",
+    "reading": "Odczytywanie zrzutu i tworzenie przepisu…",
+    "instructions": "Upuść, wybierz lub wklej (Ctrl+V) zrzut ekranu. Maksymalnie 5 MB.",
+    "manual": "Wpisz przepis ręcznie",
+    "click": "Kliknij, aby wybrać",
+    "drag": "lub przeciągnij i upuść"
+  },
+  "edit": {
+    "title": "Edytuj przepis",
+    "name": "Tytuł",
+    "preparationTime": "Przygotowanie (min)",
+    "cookingTime": "Gotowanie (min)",
+    "ingredients": "Składniki",
+    "quantity": "Ilość",
+    "qty": "Ilość",
+    "unit": "Jednostka",
+    "ingredient": "Składnik",
+    "removeIngredient": "Usuń składnik",
+    "addIngredient": "Dodaj składnik",
+    "steps": "Kroki (jeden w wierszu)",
+    "save": "Zapisz przepis",
+    "cancel": "Anuluj"
+  },
+  "view": {
+    "back": "Wróć na stronę główną",
+    "showPhoto": "Pokaż zdjęcie {number}",
+    "addPhoto": "Dodaj zdjęcie",
+    "difficulty": "Trudność: {level}",
+    "preparation": "Przygotowanie",
+    "cooking": "Gotowanie",
+    "total": "Razem",
+    "noIngredients": "Brak składników.",
+    "noSteps": "Brak kroków."
+  },
+  "errors": {
+    "loadHome": "Nie udało się wczytać przepisów. Sprawdź, czy API działa.",
+    "search": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
+    "imageSize": "Wybierz obraz o rozmiarze do 5 MB.",
+    "create": "Nie udało się utworzyć przepisu. Spróbuj ponownie.",
+    "loadRecipe": "Nie udało się wczytać tego przepisu.",
+    "missingTitle": "Nadaj przepisowi tytuł.",
+    "save": "Zapis nie powiódł się. Wprowadzone dane zostały zachowane.",
+    "imagesSize": "Wybierz obrazy o rozmiarze do 5 MB.",
+    "upload": "Nie udało się dodać zdjęcia."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} godz.",
+    "hoursMinutes": "{h} godz. {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}

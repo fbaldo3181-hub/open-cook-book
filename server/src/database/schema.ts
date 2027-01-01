@@ -75,3 +75,8 @@ export type Unit = typeof units.$inferSelect;
 export type Recipe = typeof recipes.$inferSelect;
 export type IngredientsQuantity = typeof ingredientsQuantities.$inferSelect;
 export type Timestamps = typeof timestamps;
+
+export const settings = sqliteTable('settings', {
+  id: integer().primaryKey({ autoIncrement: true }),
+  language: text('language'),
+});

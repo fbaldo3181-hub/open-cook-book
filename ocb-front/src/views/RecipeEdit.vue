@@ -4,6 +4,10 @@ import { useRouter } from 'vue-router'
 import { FwbAlert, FwbButton, FwbInput, FwbSpinner, FwbTextarea } from 'flowbite-vue'
 import { apiService, type Recipe, type RecipeDraft } from '@/services/api.service'
 
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // Sans id : saisie d'une nouvelle recette
 const props = defineProps<{ id?: string }>()
 const router = useRouter()
@@ -46,7 +50,7 @@ onMounted(async () => {
   } catch {
     // On masque le formulaire : l'enregistrer vide écraserait la recette
     loadFailed.value = true
-    error.value = 'Impossible de charger cette recette.'
+    error.value = 'errors.loadRecipe'
   } finally {
     loading.value = false
   }
@@ -64,7 +68,7 @@ const toNumber = (value: string | number) => {
 
 async function save() {
   if (!form.title.trim()) {
-    error.value = 'Donnez un titre à la recette.'
+    error.value = 'errors.missingTitle'
     return
   }
   const draft: RecipeDraft = {
@@ -88,7 +92,7 @@ async function save() {
       : await apiService.createRecipe(draft)
     await router.replace({ name: 'recipe', params: { id } })
   } catch {
-    error.value = 'L’enregistrement a échoué. Vos saisies sont conservées.'
+    error.value = 'errors.save'
   } finally {
     saving.value = false
   }
@@ -97,9 +101,9 @@ async function save() {
 
 <template>
   <main class="mx-auto max-w-3xl px-4 py-8">
-    <h1 class="mb-6 text-3xl font-bold">{{ id ? 'Modifier la recette' : 'Nouvelle recette' }}</h1>
+    <h1 class="mb-6 text-3xl font-bold">{{ t(id ? 'edit.title' : 'create.title') }}</h1>
 
-    <FwbAlert v-if="error" type="danger" class="mb-6">{{ error }}</FwbAlert>
+    <FwbAlert v-if="error" type="danger" class="mb-6">{{ t(error) }}</FwbAlert>
 
     <div v-if="loading" class="flex justify-center py-16">
       <FwbSpinner size="10" color="green" />
@@ -107,39 +111,39 @@ async function save() {
 
     <form v-else-if="!loadFailed" class="space-y-5" @submit.prevent="save">
       <fieldset class="space-y-5" :disabled="saving">
-        <FwbInput v-model="form.title" label="Titre" required />
+        <FwbInput v-model="form.title" :label="t('edit.name')" required />
         <div class="grid gap-4 sm:grid-cols-2">
-          <FwbInput v-model="form.preparationTime" type="number" label="Préparation (min)" />
-          <FwbInput v-model="form.cookingTime" type="number" label="Cuisson (min)" />
+          <FwbInput v-model="form.preparationTime" type="number" :label="t('edit.preparationTime')" />
+          <FwbInput v-model="form.cookingTime" type="number" :label="t('edit.cookingTime')" />
         </div>
 
         <div class="space-y-2">
-          <h2 class="text-xl font-semibold">Ingrédients</h2>
+          <h2 class="text-xl font-semibold">{{ t('edit.ingredients') }}</h2>
           <div
             v-for="(item, index) in form.ingredients"
             :key="index"
             class="grid grid-cols-[5rem_7rem_1fr_auto] items-center gap-2"
           >
-            <FwbInput v-model="item.quantity" aria-label="Quantité" placeholder="Qté" />
-            <FwbInput v-model="item.unit" aria-label="Unité" placeholder="Unité" />
-            <FwbInput v-model="item.name" aria-label="Ingrédient" placeholder="Ingrédient" />
+            <FwbInput v-model="item.quantity" :aria-label="t('edit.quantity')" :placeholder="t('edit.qty')" />
+            <FwbInput v-model="item.unit" :aria-label="t('edit.unit')" :placeholder="t('edit.unit')" />
+            <FwbInput v-model="item.name" :aria-label="t('edit.ingredient')" :placeholder="t('edit.ingredient')" />
             <button
               type="button"
               class="px-2 text-red-600"
-              aria-label="Supprimer l’ingrédient"
+              :aria-label="t('edit.removeIngredient')"
               @click="form.ingredients.splice(index, 1)"
             >
               ✕
             </button>
           </div>
           <FwbButton type="button" color="alternative" @click="form.ingredients.push(emptyIngredient())">
-            Ajouter un ingrédient
+            {{ t('edit.addIngredient') }}
           </FwbButton>
         </div>
 
-        <FwbTextarea v-model="form.steps" :rows="8" label="Étapes (une par ligne)" />
-        <FwbButton type="submit" color="green">Enregistrer la recette</FwbButton>
-        <FwbButton type="button" color="alternative" class="ml-3" @click="cancel">Annuler</FwbButton>
+        <FwbTextarea v-model="form.steps" :rows="8" :label="t('edit.steps')" />
+        <FwbButton type="submit" color="green">{{ t('edit.save') }}</FwbButton>
+        <FwbButton type="button" color="alternative" class="ml-3" @click="cancel">{{ t('edit.cancel') }}</FwbButton>
       </fieldset>
     </form>
   </main>

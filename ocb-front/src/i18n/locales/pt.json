@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Início",
+    "newRecipe": "Nova receita",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "O que vamos cozinhar?",
+    "count": "{count} receita guardada | {count} receitas guardadas",
+    "subtitle": "O seu livro de receitas",
+    "search": "Procurar uma receita",
+    "results": "Resultados da pesquisa",
+    "latest": "Últimas receitas adicionadas",
+    "addedOn": "Adicionada em {date}",
+    "noResults": "Nenhuma receita corresponde. Tente outra palavra.",
+    "empty": "Ainda não há receitas. Crie a primeira com o botão no topo."
+  },
+  "common": {
+    "retry": "Tentar novamente"
+  },
+  "create": {
+    "title": "Nova receita",
+    "reading": "A ler a captura e a criar a receita…",
+    "instructions": "Largue, escolha ou cole (Ctrl+V) uma captura de ecrã. Máximo 5 MB.",
+    "manual": "Escrever a receita manualmente",
+    "click": "Clique para escolher",
+    "drag": "ou arraste e largue"
+  },
+  "edit": {
+    "title": "Editar receita",
+    "name": "Título",
+    "preparationTime": "Preparação (min)",
+    "cookingTime": "Cozedura (min)",
+    "ingredients": "Ingredientes",
+    "quantity": "Quantidade",
+    "qty": "Qtd.",
+    "unit": "Unidade",
+    "ingredient": "Ingrediente",
+    "removeIngredient": "Remover ingrediente",
+    "addIngredient": "Adicionar um ingrediente",
+    "steps": "Passos (um por linha)",
+    "save": "Guardar receita",
+    "cancel": "Cancelar"
+  },
+  "view": {
+    "back": "Voltar ao início",
+    "showPhoto": "Mostrar a foto {number}",
+    "addPhoto": "Adicionar uma foto",
+    "difficulty": "Dificuldade: {level}",
+    "preparation": "Preparação",
+    "cooking": "Cozedura",
+    "total": "Total",
+    "noIngredients": "Nenhum ingrediente indicado.",
+    "noSteps": "Nenhum passo indicado."
+  },
+  "errors": {
+    "loadHome": "Não foi possível carregar as receitas. Verifique se a API está a funcionar.",
+    "search": "A pesquisa falhou. Tente novamente.",
+    "imageSize": "Escolha uma imagem até 5 MB.",
+    "create": "A criação falhou. Tente novamente.",
+    "loadRecipe": "Não foi possível carregar esta receita.",
+    "missingTitle": "Dê um título à receita.",
+    "save": "Não foi possível guardar. Os dados introduzidos foram mantidos.",
+    "imagesSize": "Escolha imagens até 5 MB.",
+    "upload": "Não foi possível adicionar a foto."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} de {name}",
+    "withUnitElided": "{amount} {unit} de {name}"
+  }
+}

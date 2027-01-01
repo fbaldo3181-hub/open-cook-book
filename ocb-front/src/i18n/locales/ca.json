@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Inici",
+    "newRecipe": "Nova recepta",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Què cuinem?",
+    "count": "{count} recepta desada | {count} receptes desades",
+    "subtitle": "El teu receptari",
+    "search": "Cerca una recepta",
+    "results": "Resultats de la cerca",
+    "latest": "Últimes receptes afegides",
+    "addedOn": "Afegida el {date}",
+    "noResults": "Cap recepta no hi coincideix. Prova una altra paraula.",
+    "empty": "Encara no hi ha cap recepta. Crea la primera amb el botó de dalt."
+  },
+  "common": {
+    "retry": "Torna-ho a provar"
+  },
+  "create": {
+    "title": "Nova recepta",
+    "reading": "Llegint la captura i creant la recepta…",
+    "instructions": "Deixa anar, tria o enganxa (Ctrl+V) una captura de pantalla. 5 MB com a màxim.",
+    "manual": "Escriu la recepta a mà",
+    "click": "Fes clic per triar",
+    "drag": "o arrossega i deixa anar"
+  },
+  "edit": {
+    "title": "Edita la recepta",
+    "name": "Títol",
+    "preparationTime": "Preparació (min)",
+    "cookingTime": "Cocció (min)",
+    "ingredients": "Ingredients",
+    "quantity": "Quantitat",
+    "qty": "Quant.",
+    "unit": "Unitat",
+    "ingredient": "Ingredient",
+    "removeIngredient": "Suprimeix l’ingredient",
+    "addIngredient": "Afegeix un ingredient",
+    "steps": "Passos (un per línia)",
+    "save": "Desa la recepta",
+    "cancel": "Cancel·la"
+  },
+  "view": {
+    "back": "Torna a l’inici",
+    "showPhoto": "Mostra la foto {number}",
+    "addPhoto": "Afegeix una foto",
+    "difficulty": "Dificultat: {level}",
+    "preparation": "Preparació",
+    "cooking": "Cocció",
+    "total": "Total",
+    "noIngredients": "No hi ha cap ingredient.",
+    "noSteps": "No hi ha cap pas."
+  },
+  "errors": {
+    "loadHome": "No s’han pogut carregar les receptes. Comprova que l’API estigui en marxa.",
+    "search": "La cerca ha fallat. Torna-ho a provar.",
+    "imageSize": "Tria una imatge de 5 MB com a màxim.",
+    "create": "No s’ha pogut crear la recepta. Torna-ho a provar.",
+    "loadRecipe": "No s’ha pogut carregar aquesta recepta.",
+    "missingTitle": "Posa un títol a la recepta.",
+    "save": "No s’ha pogut desar. Les dades introduïdes es conserven.",
+    "imagesSize": "Tria imatges de 5 MB com a màxim.",
+    "upload": "No s’ha pogut afegir la foto."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} de {name}",
+    "withUnitElided": "{amount} {unit} d’{name}"
+  }
+}

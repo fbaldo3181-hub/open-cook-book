@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "newRecipe": "Créer une recette",
+    "language": "Langue"
+  },
+  "home": {
+    "title": "Qu’est-ce qu’on cuisine ?",
+    "count": "{count} recette enregistrée | {count} recettes enregistrées",
+    "subtitle": "Votre carnet de recettes",
+    "search": "Rechercher une recette",
+    "results": "Résultats de la recherche",
+    "latest": "Dernières recettes ajoutées",
+    "addedOn": "Ajoutée le {date}",
+    "noResults": "Aucune recette ne correspond. Essayez un autre mot.",
+    "empty": "Aucune recette pour l’instant. Créez la première avec le bouton en haut."
+  },
+  "common": {
+    "retry": "Réessayer"
+  },
+  "create": {
+    "title": "Nouvelle recette",
+    "reading": "Lecture de la capture et création de la recette…",
+    "instructions": "Déposez, choisissez ou collez (Ctrl+V) une capture d’écran. 5 Mo maximum.",
+    "manual": "Saisir la recette à la main",
+    "click": "Cliquez pour choisir",
+    "drag": "ou glissez-déposez"
+  },
+  "edit": {
+    "title": "Modifier la recette",
+    "name": "Titre",
+    "preparationTime": "Préparation (min)",
+    "cookingTime": "Cuisson (min)",
+    "ingredients": "Ingrédients",
+    "quantity": "Quantité",
+    "qty": "Qté",
+    "unit": "Unité",
+    "ingredient": "Ingrédient",
+    "removeIngredient": "Supprimer l’ingrédient",
+    "addIngredient": "Ajouter un ingrédient",
+    "steps": "Étapes (une par ligne)",
+    "save": "Enregistrer la recette",
+    "cancel": "Annuler"
+  },
+  "view": {
+    "back": "Retour à l’accueil",
+    "showPhoto": "Afficher la photo {number}",
+    "addPhoto": "Ajouter une photo",
+    "difficulty": "Difficulté : {level}",
+    "preparation": "Préparation",
+    "cooking": "Cuisson",
+    "total": "Total",
+    "noIngredients": "Aucun ingrédient renseigné.",
+    "noSteps": "Aucune étape renseignée."
+  },
+  "errors": {
+    "loadHome": "Impossible de charger les recettes. Vérifiez que l’API est démarrée.",
+    "search": "La recherche a échoué. Réessayez.",
+    "imageSize": "Choisissez une image de 5 Mo maximum.",
+    "create": "La création a échoué. Réessayez.",
+    "loadRecipe": "Impossible de charger cette recette.",
+    "missingTitle": "Donnez un titre à la recette.",
+    "save": "L’enregistrement a échoué. Vos saisies sont conservées.",
+    "imagesSize": "Choisissez des images de 5 Mo maximum.",
+    "upload": "L’ajout de la photo a échoué."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} de {name}",
+    "withUnitElided": "{amount} {unit} d’{name}"
+  }
+}

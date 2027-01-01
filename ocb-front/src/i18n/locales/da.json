@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Forside",
+    "newRecipe": "Ny opskrift",
+    "language": "Sprog"
+  },
+  "home": {
+    "title": "Hvad skal vi lave?",
+    "count": "{count} gemt opskrift | {count} gemte opskrifter",
+    "subtitle": "Din opskriftsbog",
+    "search": "Søg efter en opskrift",
+    "results": "Søgeresultater",
+    "latest": "Senest tilføjede opskrifter",
+    "addedOn": "Tilføjet {date}",
+    "noResults": "Ingen opskrifter matcher. Prøv et andet ord.",
+    "empty": "Ingen opskrifter endnu. Opret den første med knappen øverst."
+  },
+  "common": {
+    "retry": "Prøv igen"
+  },
+  "create": {
+    "title": "Ny opskrift",
+    "reading": "Læser skærmbilledet og opretter opskriften…",
+    "instructions": "Træk, vælg eller indsæt (Ctrl+V) et skærmbillede. Højst 5 MB.",
+    "manual": "Indtast opskriften manuelt",
+    "click": "Klik for at vælge",
+    "drag": "eller træk og slip"
+  },
+  "edit": {
+    "title": "Rediger opskrift",
+    "name": "Titel",
+    "preparationTime": "Forberedelse (min)",
+    "cookingTime": "Tilberedning (min)",
+    "ingredients": "Ingredienser",
+    "quantity": "Mængde",
+    "qty": "Antal",
+    "unit": "Enhed",
+    "ingredient": "Ingrediens",
+    "removeIngredient": "Fjern ingrediens",
+    "addIngredient": "Tilføj en ingrediens",
+    "steps": "Trin (et pr. linje)",
+    "save": "Gem opskrift",
+    "cancel": "Annuller"
+  },
+  "view": {
+    "back": "Tilbage til forsiden",
+    "showPhoto": "Vis foto {number}",
+    "addPhoto": "Tilføj et foto",
+    "difficulty": "Sværhedsgrad: {level}",
+    "preparation": "Forberedelse",
+    "cooking": "Tilberedning",
+    "total": "I alt",
+    "noIngredients": "Ingen ingredienser angivet.",
+    "noSteps": "Ingen trin angivet."
+  },
+  "errors": {
+    "loadHome": "Opskrifterne kunne ikke hentes. Tjek, at API’en kører.",
+    "search": "Søgningen mislykkedes. Prøv igen.",
+    "imageSize": "Vælg et billede på højst 5 MB.",
+    "create": "Opskriften kunne ikke oprettes. Prøv igen.",
+    "loadRecipe": "Opskriften kunne ikke hentes.",
+    "missingTitle": "Giv opskriften en titel.",
+    "save": "Kunne ikke gemme. Dine indtastninger er bevaret.",
+    "imagesSize": "Vælg billeder på højst 5 MB.",
+    "upload": "Fotoet kunne ikke tilføjes."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} t",
+    "hoursMinutes": "{h} t {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}
