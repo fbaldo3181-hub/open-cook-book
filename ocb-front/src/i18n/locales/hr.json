@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Početna",
+    "newRecipe": "Novi recept",
+    "language": "Jezik"
+  },
+  "home": {
+    "title": "Što kuhamo?",
+    "count": "{count} spremljen recept | {count} spremljena recepta | {count} spremljenih recepata",
+    "subtitle": "Vaša knjiga recepata",
+    "search": "Pretraži recepte",
+    "results": "Rezultati pretraživanja",
+    "latest": "Najnoviji recepti",
+    "addedOn": "Dodano {date}",
+    "noResults": "Nema odgovarajućih recepata. Pokušajte s drugom riječi.",
+    "empty": "Još nema recepata. Stvorite prvi gumbom na vrhu."
+  },
+  "common": {
+    "retry": "Pokušaj ponovno"
+  },
+  "create": {
+    "title": "Novi recept",
+    "reading": "Čitanje snimke i izrada recepta…",
+    "instructions": "Ispustite, odaberite ili zalijepite (Ctrl+V) snimku zaslona. Najviše 5 MB.",
+    "manual": "Unesi recept ručno",
+    "click": "Kliknite za odabir",
+    "drag": "ili povucite i ispustite"
+  },
+  "edit": {
+    "title": "Uredi recept",
+    "name": "Naslov",
+    "preparationTime": "Priprema (min)",
+    "cookingTime": "Kuhanje (min)",
+    "ingredients": "Sastojci",
+    "quantity": "Količina",
+    "qty": "Kol.",
+    "unit": "Jedinica",
+    "ingredient": "Sastojak",
+    "removeIngredient": "Ukloni sastojak",
+    "addIngredient": "Dodaj sastojak",
+    "steps": "Koraci (jedan po retku)",
+    "save": "Spremi recept",
+    "cancel": "Odustani"
+  },
+  "view": {
+    "back": "Natrag na početnu",
+    "showPhoto": "Prikaži fotografiju {number}",
+    "addPhoto": "Dodaj fotografiju",
+    "difficulty": "Težina: {level}",
+    "preparation": "Priprema",
+    "cooking": "Kuhanje",
+    "total": "Ukupno",
+    "noIngredients": "Nema sastojaka.",
+    "noSteps": "Nema koraka."
+  },
+  "errors": {
+    "loadHome": "Recepte nije moguće učitati. Provjerite radi li API.",
+    "search": "Pretraživanje nije uspjelo. Pokušajte ponovno.",
+    "imageSize": "Odaberite sliku do 5 MB.",
+    "create": "Izrada recepta nije uspjela. Pokušajte ponovno.",
+    "loadRecipe": "Ovaj recept nije moguće učitati.",
+    "missingTitle": "Dajte receptu naslov.",
+    "save": "Spremanje nije uspjelo. Vaši su unosi sačuvani.",
+    "imagesSize": "Odaberite slike do 5 MB.",
+    "upload": "Dodavanje fotografije nije uspjelo."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}

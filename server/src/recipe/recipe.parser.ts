@@ -1,5 +1,8 @@
 import { Difficulty } from '../constants.js';
 import type { PageLike } from '../interfaces.js';
+import { LANGUAGES, type Language, type LanguagePack } from './languages.js';
+
+export type StepSection = 'preparation' | 'cooking' | 'steps';
 
 export interface Ingredient {
   quantity: number | null;
@@ -14,32 +17,62 @@ export interface Recipe {
   cookingTime: number | null;
   ingredients: Ingredient[];
   difficulty?: Difficulty;
-  steps: { order: number; section: string; text: string }[];
+  steps: { order: number; section: StepSection; text: string }[];
 }
 
 // Puce ("- ", "• ") ou numéro ("1. ", "2) ")
 const MARKER = /^\s*(?:[-–—•*·]|\d{1,2}[.)])\s+/;
 
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+// Minuscules sans accents. Caractère par caractère : sur un texte NFC,
+// les positions restent les mêmes que dans l'original.
+const fold = (s: string) =>
+  Array.from(s.normalize('NFC'), (c) =>
+    c.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
+  ).join('');
 
-function toMinutes(value: string): number | null {
-  const s = plain(value).replace(/rnn/g, 'mn'); // erreur OCR fréquente
-  const hours = s.match(/(\d+)\s*(?:h|heures?)(?![a-z])\s*(\d+)?/);
+/** Alternative regex, termes les plus longs d'abord ; points et espaces facultatifs */
+const oneOf = (terms: string[]) =>
+  [...terms]
+    .sort((a, b) => b.length - a.length)
+    .map((term) =>
+      fold(term)
+        .replace(/[*+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\./g, '\0')
+        .replace(/ /g, '\\s*')
+        .replace(/\0/g, '\\.?'),
+    )
+    .join('|');
+
+function compile(lang: LanguagePack) {
+  const { sections, times } = lang;
+  const titles = Object.values(sections).flat();
+  return {
+    sections,
+    partitives: lang.partitives,
+    header: new RegExp(
+      `^(${oneOf(titles)})(?:\\s*\\([^)]*\\)|\\s+(?:${oneOf(lang.servingsFor)})\\s+.*?)?\\s*:?$`,
+      'u',
+    ),
+    preparationTime: new RegExp(`^(?:${oneOf(times.preparation)})\\s*:?\\s*(\\d.*)$`, 'u'),
+    cookingTime: new RegExp(`^(?:${oneOf(times.cooking)})\\s*:?\\s*(\\d.*)$`, 'u'),
+    hours: new RegExp(`(\\d+)\\s*(?:${oneOf(lang.hours)})(?!\\p{L})\\.?\\s*(\\d+)?`, 'u'),
+    minutes: new RegExp(`(\\d+)\\s*(?:${oneOf(lang.minutes)})(?!\\p{L})`, 'u'),
+    unit: new RegExp(`^(?:${oneOf(lang.units)})(?![\\p{L}\\p{N}])`, 'u'),
+  };
+}
+
+type Rules = ReturnType<typeof compile>;
+
+function toMinutes(value: string, rules: Rules): number | null {
+  const s = value.replace(/rnn/g, 'mn'); // erreur OCR fréquente
+  const hours = s.match(rules.hours);
   if (hours) return Number(hours[1]) * 60 + Number(hours[2] ?? 0);
-  const minutes = s.match(/(\d+)\s*(?:mn|min|minutes?)(?![a-z])/);
+  const minutes = s.match(rules.minutes);
   return minutes ? Number(minutes[1]) : null;
 }
 
-const UNIT =
-  /^(c(?:uill[eè]res?|uill?)?\.?\s*[àa]\.?\s*(?:s(?:oupe|\.)?|c(?:af[ée]|\.)?)|pinc[ée]es?|sachets?|gousses?|tranches?|verres?|zestes?|tasses?|pots?|un peu|kg|mg|g|cl|ml|l)(?=\s|$)/i;
-
-function parseIngredient(raw: string): Ingredient {
-  let rest = raw;
+function parseIngredient(raw: string, rules: Rules): Ingredient {
+  let rest = raw.normalize('NFC');
   let quantity: number | null = null;
   let unit: string | null = null;
 
@@ -48,21 +81,18 @@ function parseIngredient(raw: string): Ingredient {
     const [a, b] = q[1].replace(',', '.').split('/').map(Number);
     quantity = b ? a / b : a;
     rest = rest.slice(q[0].length);
-    const u = rest.match(UNIT);
+    const u = fold(rest).match(rules.unit);
     if (u) {
-      unit = u[1];
+      unit = rest.slice(0, u[0].length).trim();
       rest = rest.slice(u[0].length).trim();
     }
   }
-  return {
-    quantity,
-    unit,
-    name: rest.replace(/^(?:de\s+|d['’]\s*)/i, ''),
-    raw,
-  };
+  const partitive = rules.partitives.find((p) => fold(rest).startsWith(fold(p)));
+  return { quantity, unit, name: rest.slice(partitive?.length ?? 0).trim(), raw };
 }
 
-export function parseRecipe(page: PageLike): Recipe {
+export function parseRecipe(page: PageLike, language: Language = 'fra'): Recipe {
+  const rules = compile(LANGUAGES[language]);
   const recipe: Recipe = {
     title: null,
     preparationTime: null,
@@ -71,12 +101,12 @@ export function parseRecipe(page: PageLike): Recipe {
     steps: [],
   };
 
-  let section: string | null = null;
+  let section: 'ingredients' | StepSection | null = null;
   let items: {
     text: string;
     left: number;
     marked: boolean;
-    section: string;
+    section: 'ingredients' | StepSection;
   }[] = [];
   const ingredients: typeof items = [];
   const steps: typeof items = [];
@@ -89,23 +119,27 @@ export function parseRecipe(page: PageLike): Recipe {
       .join(' ')
       .trim();
     if (!text) continue;
-    const key = plain(text);
+    const key = fold(text);
 
     // "Préparation : 1mn" / "Cuisson 5mn" : une durée
-    const time = key.match(/^(preparation|cuisson)\s*:?\s*(\d.*)$/);
-    if (time) {
-      const minutes = toMinutes(time[2]);
-      if (time[1] === 'preparation') recipe.preparationTime = minutes;
-      else recipe.cookingTime = minutes;
+    const prep = key.match(rules.preparationTime);
+    if (prep) {
+      recipe.preparationTime = toMinutes(prep[1], rules);
+      continue;
+    }
+    const cook = key.match(rules.cookingTime);
+    if (cook) {
+      recipe.cookingTime = toMinutes(cook[1], rules);
       continue;
     }
 
     // "Ingrédients :", "Préparation :" : un titre de section
-    const header = key.match(
-      /^(ingredients|preparation|cuisson|etapes|instructions|realisation)(?:\s*\([^)]*\)|\s+pour\s+.*?)?\s*:?$/,
-    );
+    const header = key.match(rules.header);
     if (header) {
-      section = header[1];
+      const title = header[1].replace(/\s/g, '');
+      section = (Object.keys(rules.sections) as (keyof Rules['sections'])[]).find((name) =>
+        rules.sections[name].some((t) => fold(t).replace(/\s/g, '') === title),
+      )!;
       items = section === 'ingredients' ? ingredients : steps;
       continue;
     }
@@ -138,10 +172,10 @@ export function parseRecipe(page: PageLike): Recipe {
     });
   }
 
-  recipe.ingredients = ingredients.map((i) => parseIngredient(i.text));
+  recipe.ingredients = ingredients.map((i) => parseIngredient(i.text, rules));
   recipe.steps = steps.map((s, i) => ({
     order: i + 1,
-    section: s.section,
+    section: s.section as StepSection,
     text: s.text,
   }));
   return recipe;

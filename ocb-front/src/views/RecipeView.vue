@@ -4,6 +4,9 @@ import { RouterLink } from 'vue-router'
 import { FwbAlert, FwbBadge, FwbButton, FwbSpinner } from 'flowbite-vue'
 import { apiService, photoUrl, type Recipe, type RecipeIngredient } from '@/services/api.service'
 
+import { useI18n } from 'vue-i18n'
+
+const { t, locale } = useI18n()
 const props = defineProps<{ id: number | string }>()
 
 const recipe = ref<Recipe | null>(null)
@@ -22,7 +25,7 @@ async function addPhotos(event: Event) {
   input.value = '' // permet de resélectionner le même fichier
   if (!files.length || !recipe.value) return
   if (files.some((f) => !f.type.startsWith('image/') || f.size > MAX_SIZE)) {
-    uploadError.value = 'Choisissez des images de 5 Mo maximum.'
+    uploadError.value = 'errors.imagesSize'
     return
   }
 
@@ -37,7 +40,7 @@ async function addPhotos(event: Event) {
       recipe.value = updated
     }
   } catch {
-    uploadError.value = 'L’ajout de la photo a échoué.'
+    uploadError.value = 'errors.upload'
   } finally {
     uploading.value = false
   }
@@ -51,24 +54,28 @@ const times = computed(() => {
   const prep = recipe.value?.preparationTime ?? 0
   const cook = recipe.value?.cookingTime ?? 0
   return [
-    { label: 'Préparation', value: prep },
-    { label: 'Cuisson', value: cook },
-    { label: 'Total', value: prep + cook },
+    { label: 'view.preparation', value: prep },
+    { label: 'view.cooking', value: cook },
+    { label: 'view.total', value: prep + cook },
   ]
 })
 
 function duration(minutes: number) {
-  if (minutes < 60) return `${minutes} min`
-  const rest = minutes % 60
-  return `${Math.floor(minutes / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`
+  if (minutes < 60) return t('duration.minutes', { m: minutes })
+  const h = Math.floor(minutes / 60)
+  const m = minutes % 60
+  return m
+    ? t('duration.hoursMinutes', { h, m: String(m).padStart(2, '0') })
+    : t('duration.hours', { h })
 }
 
 /** « 1 pincée de sel », « 3 cuisses de poulet » */
 function ingredientText({ quantity, unit, ingredient }: RecipeIngredient) {
-  const amount = quantity.toLocaleString('fr-FR')
-  if (!unit?.slug) return `${amount} ${ingredient.name}`
-  const de = /^[aàâeéèêiîoôuûh]/i.test(ingredient.name) ? 'd’' : 'de '
-  return `${amount} ${unit.slug} ${de}${ingredient.name}`
+  const amount = quantity?.toLocaleString(locale.value) ?? ''
+  const name = ingredient.name
+  if (!unit?.slug) return `${amount} ${name}`.trim()
+  const key = /^[aàâeéèêiîoôuûh]/i.test(name) ? 'ingredient.withUnitElided' : 'ingredient.withUnit'
+  return t(key, { amount, unit: unit.slug, name }).trim()
 }
 
 watch(
@@ -83,7 +90,7 @@ watch(
     try {
       recipe.value = await apiService.getRecipe(id, controller.signal)
     } catch {
-      if (!controller.signal.aborted) error.value = 'Impossible de charger cette recette.'
+      if (!controller.signal.aborted) error.value = 'errors.loadRecipe'
     } finally {
       if (!controller.signal.aborted) loading.value = false
     }
@@ -96,14 +103,14 @@ watch(
   <div>
     <main class="mx-auto max-w-5xl px-4 py-8">
       <FwbButton color="alternative" class="mb-6" @click="$router.push('/')">
-        Retour à l’accueil
+        {{ t('view.back') }}
       </FwbButton>
 
       <div v-if="loading" class="flex justify-center py-16">
         <FwbSpinner size="10" color="green" />
       </div>
 
-      <FwbAlert v-else-if="error" type="danger">{{ error }}</FwbAlert>
+      <FwbAlert v-else-if="error" type="danger">{{ t(error) }}</FwbAlert>
 
       <article v-else-if="recipe">
         <figure v-if="mainPhoto" class="mb-6">
@@ -120,7 +127,7 @@ watch(
               type="button"
               class="shrink-0 overflow-hidden rounded-lg border-2"
               :class="index === selected ? 'border-green-600' : 'border-transparent'"
-              :aria-label="`Afficher la photo ${index + 1}`"
+              :aria-label="t('view.showPhoto', { number: index + 1 })"
               :aria-pressed="index === selected"
               @click="selected = index"
             >
@@ -135,8 +142,8 @@ watch(
             <RouterLink
               :to="{ name: 'recipe-edit', params: { id: recipe.id } }"
               class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-green-600 dark:hover:bg-gray-800"
-              aria-label="Modifier la recette"
-              title="Modifier la recette"
+              :aria-label="t('edit.title')"
+              :title="t('edit.title')"
             >
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -146,8 +153,8 @@ watch(
             <button
               type="button"
               class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-green-600 disabled:opacity-50 dark:hover:bg-gray-800"
-              aria-label="Ajouter une photo"
-              title="Ajouter une photo"
+              :aria-label="t('view.addPhoto')"
+              :title="t('view.addPhoto')"
               :disabled="uploading"
               @click="fileInput?.click()"
             >
@@ -161,13 +168,13 @@ watch(
             </button>
             <input ref="fileInput" type="file" accept="image/*" multiple class="hidden" @change="addPhotos" />
             <FwbBadge v-if="recipe.difficulty !== null" type="green">
-              Difficulté : {{ recipe.difficulty }}
+              {{ t('view.difficulty', { level: recipe.difficulty }) }}
             </FwbBadge>
           </div>
-          <FwbAlert v-if="uploadError" type="danger" class="mt-4">{{ uploadError }}</FwbAlert>
+          <FwbAlert v-if="uploadError" type="danger" class="mt-4">{{ t(uploadError) }}</FwbAlert>
           <dl class="mt-4 flex flex-wrap gap-x-10 gap-y-3">
             <div v-for="time in times" :key="time.label">
-              <dt class="text-sm text-gray-500 dark:text-gray-400">{{ time.label }}</dt>
+              <dt class="text-sm text-gray-500 dark:text-gray-400">{{ t(time.label) }}</dt>
               <dd class="text-xl font-semibold">{{ duration(time.value) }}</dd>
             </div>
           </dl>
@@ -175,23 +182,23 @@ watch(
 
         <div class="grid gap-10 md:grid-cols-[1fr_2fr]">
           <section>
-            <h2 class="mb-4 text-xl font-semibold">Ingrédients</h2>
+            <h2 class="mb-4 text-xl font-semibold">{{ t('edit.ingredients') }}</h2>
             <ul v-if="recipe.ingredients.length" class="divide-y divide-gray-200 dark:divide-gray-700">
               <li v-for="item in recipe.ingredients" :key="item.id" class="py-2">
                 {{ ingredientText(item) }}
               </li>
             </ul>
-            <p v-else class="text-gray-500">Aucun ingrédient renseigné.</p>
+            <p v-else class="text-gray-500">{{ t('view.noIngredients') }}</p>
           </section>
 
           <section>
-            <h2 class="mb-4 text-xl font-semibold">Préparation</h2>
+            <h2 class="mb-4 text-xl font-semibold">{{ t('view.preparation') }}</h2>
             <ol v-if="steps.length" class="list-decimal space-y-4 pl-6 marker:font-bold marker:text-green-600">
               <li v-for="step in steps" :key="step.id" class="pl-2 leading-relaxed">
                 {{ step.text }}
               </li>
             </ol>
-            <p v-else class="text-gray-500">Aucune étape renseignée.</p>
+            <p v-else class="text-gray-500">{{ t('view.noSteps') }}</p>
           </section>
         </div>
       </article>

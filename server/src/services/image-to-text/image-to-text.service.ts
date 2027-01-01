@@ -1,7 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import type { PageLike } from '../../interfaces.js';
 
-const DEFAULT_LANGUAGE = 'fra';
+const DEFAULT_LANGUAGE = 'spa';
 
 @Injectable()
 export class ImageToTextService implements OnModuleDestroy {
@@ -18,10 +18,10 @@ export class ImageToTextService implements OnModuleDestroy {
     return this.scribe;
   }
 
-  async convertImageToText(imagePath: string): Promise<PageLike> {
+  async convertImageToText(imagePath: string, language: string = DEFAULT_LANGUAGE): Promise<PageLike> {
     const scribe = await this.loadWorker();
     const doc = await scribe.openDocument([imagePath]);
-    await doc.recognize({ langs: [DEFAULT_LANGUAGE] });
+    await doc.recognize({ langs: [language] });
     try {
       const page = doc.getPage(0);
       return page;

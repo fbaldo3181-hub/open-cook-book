@@ -1,3 +1,5 @@
+import { getLocale } from "@/i18n"
+
 const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000') + '/api'
 
 export interface Unit {
@@ -92,7 +94,7 @@ export const apiService = {
   importFromImage(image: File, signal?: AbortSignal): Promise<Recipe> {
     const body = new FormData()
     body.append('image', image)
-    return request<Recipe>('/ocr', { method: 'POST', body, signal })
+    return request<Recipe>(`/ocr?lang=${getLocale()}`, { method: 'POST', body, signal })
   },
 
    /** PATCH /recipes/:id -> Recipe (remplace ingrédients et étapes) */

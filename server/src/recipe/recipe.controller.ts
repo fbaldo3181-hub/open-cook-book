@@ -16,7 +16,6 @@ import { FileInterceptor } from '@nestjs/platform-express';
 
 import type { RecipeDto } from '../dto/recipe.dto.js';
 import { RecipeService } from './recipe.service.js';
-import { Recipe } from '../database/schema.js';
 import type { RecipeWithRelations } from '../interfaces.js';
 import { EXTENSIONS } from '../constants.js';
 

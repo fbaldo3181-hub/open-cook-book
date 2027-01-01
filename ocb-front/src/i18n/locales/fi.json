@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Etusivu",
+    "newRecipe": "Uusi resepti",
+    "language": "Kieli"
+  },
+  "home": {
+    "title": "Mitä kokataan?",
+    "count": "{count} tallennettu resepti | {count} tallennettua reseptiä",
+    "subtitle": "Reseptikirjasi",
+    "search": "Etsi reseptiä",
+    "results": "Hakutulokset",
+    "latest": "Viimeksi lisätyt reseptit",
+    "addedOn": "Lisätty {date}",
+    "noResults": "Yhtään reseptiä ei löytynyt. Kokeile toista sanaa.",
+    "empty": "Ei vielä reseptejä. Luo ensimmäinen yläreunan painikkeella."
+  },
+  "common": {
+    "retry": "Yritä uudelleen"
+  },
+  "create": {
+    "title": "Uusi resepti",
+    "reading": "Luetaan kuvakaappausta ja luodaan reseptiä…",
+    "instructions": "Pudota, valitse tai liitä (Ctrl+V) kuvakaappaus. Enintään 5 Mt.",
+    "manual": "Kirjoita resepti käsin",
+    "click": "Valitse napsauttamalla",
+    "drag": "tai vedä ja pudota"
+  },
+  "edit": {
+    "title": "Muokkaa reseptiä",
+    "name": "Otsikko",
+    "preparationTime": "Valmistelu (min)",
+    "cookingTime": "Kypsennys (min)",
+    "ingredients": "Ainekset",
+    "quantity": "Määrä",
+    "qty": "Määrä",
+    "unit": "Yksikkö",
+    "ingredient": "Aines",
+    "removeIngredient": "Poista aines",
+    "addIngredient": "Lisää aines",
+    "steps": "Työvaiheet (yksi riviä kohden)",
+    "save": "Tallenna resepti",
+    "cancel": "Peruuta"
+  },
+  "view": {
+    "back": "Takaisin etusivulle",
+    "showPhoto": "Näytä kuva {number}",
+    "addPhoto": "Lisää kuva",
+    "difficulty": "Vaikeustaso: {level}",
+    "preparation": "Valmistelu",
+    "cooking": "Kypsennys",
+    "total": "Yhteensä",
+    "noIngredients": "Aineksia ei ole lisätty.",
+    "noSteps": "Työvaiheita ei ole lisätty."
+  },
+  "errors": {
+    "loadHome": "Reseptejä ei voitu ladata. Tarkista, että API on käynnissä.",
+    "search": "Haku epäonnistui. Yritä uudelleen.",
+    "imageSize": "Valitse enintään 5 Mt:n kuva.",
+    "create": "Reseptin luominen epäonnistui. Yritä uudelleen.",
+    "loadRecipe": "Tätä reseptiä ei voitu ladata.",
+    "missingTitle": "Anna reseptille otsikko.",
+    "save": "Tallennus epäonnistui. Syöttämäsi tiedot säilyivät.",
+    "imagesSize": "Valitse enintään 5 Mt:n kuvia.",
+    "upload": "Kuvan lisääminen epäonnistui."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} t",
+    "hoursMinutes": "{h} t {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}

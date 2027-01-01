@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Hem",
+    "newRecipe": "Nytt recept",
+    "language": "Språk"
+  },
+  "home": {
+    "title": "Vad ska vi laga?",
+    "count": "{count} sparat recept | {count} sparade recept",
+    "subtitle": "Din receptbok",
+    "search": "Sök recept",
+    "results": "Sökresultat",
+    "latest": "Senast tillagda recept",
+    "addedOn": "Tillagt {date}",
+    "noResults": "Inget recept matchar. Prova ett annat ord.",
+    "empty": "Inga recept ännu. Skapa det första med knappen högst upp."
+  },
+  "common": {
+    "retry": "Försök igen"
+  },
+  "create": {
+    "title": "Nytt recept",
+    "reading": "Läser skärmbilden och skapar receptet…",
+    "instructions": "Släpp, välj eller klistra in (Ctrl+V) en skärmbild. Högst 5 MB.",
+    "manual": "Skriv in receptet för hand",
+    "click": "Klicka för att välja",
+    "drag": "eller dra och släpp"
+  },
+  "edit": {
+    "title": "Redigera recept",
+    "name": "Titel",
+    "preparationTime": "Förberedelse (min)",
+    "cookingTime": "Tillagning (min)",
+    "ingredients": "Ingredienser",
+    "quantity": "Mängd",
+    "qty": "Antal",
+    "unit": "Enhet",
+    "ingredient": "Ingrediens",
+    "removeIngredient": "Ta bort ingrediens",
+    "addIngredient": "Lägg till en ingrediens",
+    "steps": "Steg (ett per rad)",
+    "save": "Spara recept",
+    "cancel": "Avbryt"
+  },
+  "view": {
+    "back": "Tillbaka till startsidan",
+    "showPhoto": "Visa foto {number}",
+    "addPhoto": "Lägg till ett foto",
+    "difficulty": "Svårighetsgrad: {level}",
+    "preparation": "Förberedelse",
+    "cooking": "Tillagning",
+    "total": "Totalt",
+    "noIngredients": "Inga ingredienser angivna.",
+    "noSteps": "Inga steg angivna."
+  },
+  "errors": {
+    "loadHome": "Recepten kunde inte hämtas. Kontrollera att API:et körs.",
+    "search": "Sökningen misslyckades. Försök igen.",
+    "imageSize": "Välj en bild på högst 5 MB.",
+    "create": "Det gick inte att skapa receptet. Försök igen.",
+    "loadRecipe": "Receptet kunde inte hämtas.",
+    "missingTitle": "Ge receptet en titel.",
+    "save": "Det gick inte att spara. Dina uppgifter finns kvar.",
+    "imagesSize": "Välj bilder på högst 5 MB.",
+    "upload": "Fotot kunde inte läggas till."
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} tim",
+    "hoursMinutes": "{h} tim {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}

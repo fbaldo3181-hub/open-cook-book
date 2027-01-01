@@ -8,6 +8,9 @@ import {
 } from 'flowbite-vue'
 import { apiService, photoUrl, type Recipe } from '@/services/api.service'
 
+import { useI18n } from 'vue-i18n'
+
+const { t, locale } = useI18n()
 const count = ref<number | null>(null)
 const latest = ref<Recipe[]>([])
 const results = ref<Recipe[]>([])
@@ -29,7 +32,7 @@ async function loadHome() {
     // Si l'API pagine, demandez-lui plutôt un tri par date côté serveur
     latest.value = [...data].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3)
   } catch {
-    error.value = 'Impossible de charger les recettes. Vérifiez que l’API est démarrée.'
+    error.value = 'errors.loadHome'
   } finally {
     loading.value = false
   }
@@ -58,7 +61,7 @@ watch(query, (value) => {
       const found = await apiService.searchRecipes(term, current.signal)
       if (!current.signal.aborted) results.value = found
     } catch {
-      if (!current.signal.aborted) error.value = 'La recherche a échoué. Réessayez.'
+      if (!current.signal.aborted) error.value = 'errors.search'
     } finally {
       if (!current.signal.aborted) searching.value = false
     }
@@ -66,7 +69,7 @@ watch(query, (value) => {
 })
 
 const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  new Date(date).toLocaleDateString(locale.value, { day: 'numeric', month: 'long', year: 'numeric' })
 
 onMounted(loadHome)
 onUnmounted(cancelSearch)
@@ -76,33 +79,36 @@ onUnmounted(cancelSearch)
   <div>
     <header class="bg-green-50 px-4 py-12 dark:bg-green-950">
       <div class="mx-auto max-w-3xl">
-        <h1 class="text-3xl font-bold sm:text-4xl">Qu’est-ce qu’on cuisine ?</h1>
+        <h1 class="text-3xl font-bold sm:text-4xl">{{ t('home.title') }}</h1>
         <p class="mb-6 mt-2 text-lg text-gray-600 dark:text-gray-300" aria-live="polite">
           <template v-if="count !== null">
-            <strong class="text-green-700 dark:text-green-400">{{ count }}</strong>
-            {{ count > 1 ? 'recettes enregistrées' : 'recette enregistrée' }}
+            <i18n-t keypath="home.count" :plural="count" tag="span" scope="global">
+              <template #count>
+                <strong class="text-green-700 dark:text-green-400">{{ count }}</strong>
+              </template>
+            </i18n-t>
           </template>
-          <template v-else>Votre carnet de recettes</template>
+          <template v-else>{{ t('home.subtitle') }}</template>
         </p>
         <FwbInput
           v-model="query"
           type="search"
           size="lg"
-          aria-label="Rechercher une recette"
-          placeholder="Rechercher une recette"
+          :aria-label="t('home.search')"
+          :placeholder="t('home.search')"
         />
       </div>
     </header>
 
     <main class="mx-auto max-w-5xl px-4 py-10">
       <h2 class="mb-6 text-xl font-semibold">
-        {{ isSearching ? 'Résultats de la recherche' : 'Dernières recettes ajoutées' }}
+        {{ t(isSearching ? 'home.results' : 'home.latest') }}
       </h2>
 
       <FwbAlert v-if="error" type="danger" class="mb-6">
-        {{ error }}
+        {{ t(error) }}
         <button v-if="!isSearching" class="ml-2 font-semibold underline" @click="loadHome">
-          Réessayer
+          {{ t('common.retry') }}
         </button>
       </FwbAlert>
 
@@ -127,7 +133,7 @@ onUnmounted(cancelSearch)
                 </RouterLink>
               </h3>
               <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
-                Ajoutée le {{ formatDate(recipe.createdAt) }}
+                {{ t('home.addedOn', { date: formatDate(recipe.createdAt) }) }}
               </p>
             </div>
           </FwbCard>
@@ -135,11 +141,7 @@ onUnmounted(cancelSearch)
       </ul>
 
       <p v-else-if="!error" class="text-gray-600 dark:text-gray-300">
-        {{
-          isSearching
-            ? 'Aucune recette ne correspond. Essayez un autre mot.'
-            : 'Aucune recette pour l’instant. Créez la première avec le bouton en haut.'
-        }}
+        {{ t(isSearching ? 'home.noResults' : 'home.empty') }}
       </p>
     </main>
   </div>

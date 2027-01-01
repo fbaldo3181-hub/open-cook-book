@@ -4,6 +4,9 @@ import { RouterLink, useRouter } from 'vue-router'
 import { FwbAlert, FwbFileInput, FwbSpinner } from 'flowbite-vue'
 import { apiService } from '@/services/api.service'
 
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 const MAX_SIZE = 5 * 1024 * 1024
 const router = useRouter()
 
@@ -17,7 +20,7 @@ async function send(file: File | File[] | null) {
   if (Array.isArray(file) && file.length > 0) mainFile = file[0]!
   else mainFile = file as File
   if (!mainFile.type.startsWith('image/') || mainFile.size > MAX_SIZE) {
-    error.value = 'Choisissez une image de 5 Mo maximum.'
+    error.value = 'errors.imageSize'
     return
   }
   sending.value = true
@@ -26,7 +29,7 @@ async function send(file: File | File[] | null) {
     const { id } = await apiService.importFromImage(mainFile, controller.signal)
     await router.replace({ name: 'recipe', params: { id } })
   } catch {
-    if (!controller.signal.aborted) error.value = 'La création a échoué. Réessayez.'
+    if (!controller.signal.aborted) error.value = 'errors.create'
   } finally {
     sending.value = false
   }
@@ -47,22 +50,27 @@ onUnmounted(() => {
 
 <template>
   <main class="mx-auto max-w-3xl space-y-4 px-4 py-8">
-    <h1 class="text-3xl font-bold">Nouvelle recette</h1>
+    <h1 class="text-3xl font-bold">{{ t('create.title') }}</h1>
 
-    <FwbAlert v-if="error" type="danger">{{ error }}</FwbAlert>
+    <FwbAlert v-if="error" type="danger">{{ t(error) }}</FwbAlert>
 
     <div v-if="sending" class="flex flex-col items-center gap-3 py-16" role="status">
       <FwbSpinner size="10" color="green" />
-      <p>Lecture de la capture et création de la recette…</p>
+      <p>{{ t('create.reading') }}</p>
     </div>
 
     <template v-else>
-      <FwbFileInput dropzone accept="image/*" @update:model-value="send" />
+      <FwbFileInput dropzone accept="image/*" @update:model-value="send">
+        <template #dropzonePlaceholder>
+          <span class="font-semibold">{{ t('create.click') }}</span>
+          {{ t('create.drag') }}
+        </template>
+      </FwbFileInput>
       <p class="text-sm text-gray-500">
-        Déposez, choisissez ou collez (Ctrl+V) une capture d’écran. 5 Mo maximum.
+        {{ t('create.instructions') }}
       </p>
       <RouterLink :to="{ name: 'recipe-new-manual' }" class="text-green-600 underline">
-        Saisir la recette à la main
+        {{ t('create.manual') }}
       </RouterLink>
     </template>
   </main>

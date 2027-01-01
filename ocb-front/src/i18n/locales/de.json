@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "newRecipe": "Neues Rezept",
+    "language": "Sprache"
+  },
+  "home": {
+    "title": "Was kochen wir?",
+    "count": "{count} gespeichertes Rezept | {count} gespeicherte Rezepte",
+    "subtitle": "Dein Rezeptbuch",
+    "search": "Rezept suchen",
+    "results": "Suchergebnisse",
+    "latest": "Zuletzt hinzugefügte Rezepte",
+    "addedOn": "Hinzugefügt am {date}",
+    "noResults": "Kein passendes Rezept. Versuche ein anderes Wort.",
+    "empty": "Noch keine Rezepte. Erstelle das erste mit der Schaltfläche oben."
+  },
+  "common": {
+    "retry": "Erneut versuchen"
+  },
+  "create": {
+    "title": "Neues Rezept",
+    "reading": "Screenshot wird gelesen und Rezept erstellt…",
+    "instructions": "Screenshot ablegen, auswählen oder einfügen (Strg+V). Höchstens 5 MB.",
+    "manual": "Rezept von Hand eingeben",
+    "click": "Zum Auswählen klicken",
+    "drag": "oder hierher ziehen"
+  },
+  "edit": {
+    "title": "Rezept bearbeiten",
+    "name": "Titel",
+    "preparationTime": "Vorbereitung (Min.)",
+    "cookingTime": "Kochzeit (Min.)",
+    "ingredients": "Zutaten",
+    "quantity": "Menge",
+    "qty": "Menge",
+    "unit": "Einheit",
+    "ingredient": "Zutat",
+    "removeIngredient": "Zutat entfernen",
+    "addIngredient": "Zutat hinzufügen",
+    "steps": "Schritte (einer pro Zeile)",
+    "save": "Rezept speichern",
+    "cancel": "Abbrechen"
+  },
+  "view": {
+    "back": "Zurück zur Startseite",
+    "showPhoto": "Foto {number} anzeigen",
+    "addPhoto": "Foto hinzufügen",
+    "difficulty": "Schwierigkeit: {level}",
+    "preparation": "Vorbereitung",
+    "cooking": "Kochen",
+    "total": "Gesamt",
+    "noIngredients": "Keine Zutaten angegeben.",
+    "noSteps": "Keine Schritte angegeben."
+  },
+  "errors": {
+    "loadHome": "Rezepte konnten nicht geladen werden. Prüfe, ob die API läuft.",
+    "search": "Die Suche ist fehlgeschlagen. Versuche es erneut.",
+    "imageSize": "Wähle ein Bild mit höchstens 5 MB.",
+    "create": "Das Erstellen ist fehlgeschlagen. Versuche es erneut.",
+    "loadRecipe": "Dieses Rezept konnte nicht geladen werden.",
+    "missingTitle": "Gib dem Rezept einen Titel.",
+    "save": "Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten.",
+    "imagesSize": "Wähle Bilder mit höchstens 5 MB.",
+    "upload": "Das Foto konnte nicht hinzugefügt werden."
+  },
+  "duration": {
+    "minutes": "{m} Min.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m}"
+  },
+  "ingredient": {
+    "withUnit": "{amount} {unit} {name}",
+    "withUnitElided": "{amount} {unit} {name}"
+  }
+}
