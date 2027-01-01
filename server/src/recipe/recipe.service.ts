@@ -86,6 +86,13 @@ export class RecipeService {
   async create(recipeDto: RecipeDto): Promise<RecipeWithRelations> {
     this.assertComplete(recipeDto);
 
+    const existingRecipe = await this.db.query.recipes.findFirst({
+      where: { title: recipeDto.title },
+    });
+    if (existingRecipe) {
+      throw new ConflictException(`Recipe with title ${recipeDto.title} already exists`);
+    }
+
     try {
       // ts-ignore for Drizzle type inference
       // @ts-ignore
