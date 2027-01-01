@@ -86,6 +86,15 @@ export class RecipeService {
   async create(recipeDto: RecipeDto): Promise<RecipeWithRelations> {
     this.assertComplete(recipeDto);
 
+    const existingRecipe = await this.db.query.recipes.findFirst({
+      where: { title: recipeDto.title },
+    });
+    if (existingRecipe) {
+      throw new ConflictException(
+        `Recipe with title ${recipeDto.title} already exists`,
+      );
+    }
+
     try {
       // ts-ignore for Drizzle type inference
       // @ts-ignore
@@ -310,9 +319,7 @@ export class RecipeService {
         .select()
         .from(photos)
         .where(eq(photos.recipeId, recipe.id));
-      await this.db
-        .delete(recipes)
-        .where(eq(recipes.id, recipe.id));
+      await this.db.delete(recipes).where(eq(recipes.id, recipe.id));
       await Promise.all(
         files.map(async (file) => {
           await this.fileService.deleteFile(recipe.id, file.name);

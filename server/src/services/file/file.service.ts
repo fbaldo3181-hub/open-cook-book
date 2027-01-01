@@ -19,7 +19,10 @@ export class FileService {
   private readonly logger = new Logger(FileService.name);
 
   /** Enregistre la photo dans PHOTO_DIR/<recipeId>/ sous un nom unique */
-  async saveFile(recipeId: number, file: Express.Multer.File): Promise<{ name: string; url: string }> {
+  async saveFile(
+    recipeId: number,
+    file: Express.Multer.File,
+  ): Promise<{ name: string; url: string }> {
     const extension = EXTENSIONS[file.mimetype];
     if (!extension || !file.buffer?.length) {
       throw new BadRequestException('Unsupported or empty image');

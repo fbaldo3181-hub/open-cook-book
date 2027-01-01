@@ -4,6 +4,7 @@ import { DrizzleModule } from '@nestjs/drizzle';
 import { MulterModule } from '@nestjs/platform-express';
 import { ConfigModule } from '@nestjs/config';
 import { memoryStorage } from 'multer';
+import { HttpModule } from '@nestjs/axios';
 import { migrate } from 'drizzle-orm/libsql/migrator';
 import { drizzle } from 'drizzle-orm/libsql/node';
 import { readFile } from 'fs/promises';
@@ -27,7 +28,10 @@ async function createDrizzleConfig() {
     process.exit(1);
   }
   const authToken = await readFile(join(DATA_FOLDER, 'token.txt'), 'utf-8');
-  const connection = { authToken, url: `file:${join(DATA_FOLDER, 'db.sqlite')}` };
+  const connection = {
+    authToken,
+    url: `file:${join(DATA_FOLDER, 'db.sqlite')}`,
+  };
 
   const db = drizzle({ connection, relations });
   console.log('static folder:', join(DATA_FOLDER, 'photos'));
@@ -40,6 +44,7 @@ async function createDrizzleConfig() {
     MulterModule.register({ storage: memoryStorage() }),
     ConfigModule.forRoot({ envFilePath: '../.env' }),
     DrizzleModule.forRootAsync({ useFactory: createDrizzleConfig }),
+    HttpModule,
     ServeStaticModule.forRoot({
       rootPath: join(DATA_FOLDER, 'photos'),
       exclude: ['/api/{*test}'],

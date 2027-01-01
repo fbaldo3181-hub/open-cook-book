@@ -64,7 +64,7 @@ export class RecipeController {
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile() photo: Express.Multer.File,
   ): Promise<RecipeWithRelations> {
-    console.log(photo)
+    console.log(photo);
     if (!photo) {
       throw new BadRequestException('Aucun fichier reçu (champ "image")');
     }

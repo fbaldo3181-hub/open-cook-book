@@ -53,9 +53,18 @@ function compile(lang: LanguagePack) {
       `^(${oneOf(titles)})(?:\\s*\\([^)]*\\)|\\s+(?:${oneOf(lang.servingsFor)})\\s+.*?)?\\s*:?$`,
       'u',
     ),
-    preparationTime: new RegExp(`^(?:${oneOf(times.preparation)})\\s*:?\\s*(\\d.*)$`, 'u'),
-    cookingTime: new RegExp(`^(?:${oneOf(times.cooking)})\\s*:?\\s*(\\d.*)$`, 'u'),
-    hours: new RegExp(`(\\d+)\\s*(?:${oneOf(lang.hours)})(?!\\p{L})\\.?\\s*(\\d+)?`, 'u'),
+    preparationTime: new RegExp(
+      `^(?:${oneOf(times.preparation)})\\s*:?\\s*(\\d.*)$`,
+      'u',
+    ),
+    cookingTime: new RegExp(
+      `^(?:${oneOf(times.cooking)})\\s*:?\\s*(\\d.*)$`,
+      'u',
+    ),
+    hours: new RegExp(
+      `(\\d+)\\s*(?:${oneOf(lang.hours)})(?!\\p{L})\\.?\\s*(\\d+)?`,
+      'u',
+    ),
     minutes: new RegExp(`(\\d+)\\s*(?:${oneOf(lang.minutes)})(?!\\p{L})`, 'u'),
     unit: new RegExp(`^(?:${oneOf(lang.units)})(?![\\p{L}\\p{N}])`, 'u'),
   };
@@ -87,11 +96,21 @@ function parseIngredient(raw: string, rules: Rules): Ingredient {
       rest = rest.slice(u[0].length).trim();
     }
   }
-  const partitive = rules.partitives.find((p) => fold(rest).startsWith(fold(p)));
-  return { quantity, unit, name: rest.slice(partitive?.length ?? 0).trim(), raw };
+  const partitive = rules.partitives.find((p) =>
+    fold(rest).startsWith(fold(p)),
+  );
+  return {
+    quantity,
+    unit,
+    name: rest.slice(partitive?.length ?? 0).trim(),
+    raw,
+  };
 }
 
-export function parseRecipe(page: PageLike, language: Language = 'fra'): Recipe {
+export function parseRecipe(
+  page: PageLike,
+  language: Language = 'fra',
+): Recipe {
   const rules = compile(LANGUAGES[language]);
   const recipe: Recipe = {
     title: null,
@@ -137,7 +156,9 @@ export function parseRecipe(page: PageLike, language: Language = 'fra'): Recipe 
     const header = key.match(rules.header);
     if (header) {
       const title = header[1].replace(/\s/g, '');
-      section = (Object.keys(rules.sections) as (keyof Rules['sections'])[]).find((name) =>
+      section = (
+        Object.keys(rules.sections) as (keyof Rules['sections'])[]
+      ).find((name) =>
         rules.sections[name].some((t) => fold(t).replace(/\s/g, '') === title),
       )!;
       items = section === 'ingredients' ? ingredients : steps;
