@@ -62,6 +62,8 @@ services:
     restart: unless-stopped
 ```
 
+Exposed ports are 8099 for frontend and 8098 for api
+
 ## OCR
 
 ocb is using scribe.js for image-to-text recognition
