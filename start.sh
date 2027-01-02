@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Un volume peut masquer les dossiers et droits préparés dans l'image
-mkdir -p /app/data/photo /app/data/traineddata
+mkdir -p /app/data/photo
 touch /app/data/token.txt
 chown -R node:node /app/data
 

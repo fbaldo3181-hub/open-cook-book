@@ -1,63 +1,20 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
 import { fork } from 'node:child_process';
-import { dirname, resolve as resolvePath } from 'node:path';
+import { resolve as resolvePath } from 'node:path';
 import { DATA_FOLDER } from '../../constants.js';
 import { RecipeDto } from '../../dto/recipe.dto.js';
-import { createWriteStream, existsSync } from 'node:fs';
-import { mkdir, rename, rm } from 'fs/promises';
-import type { Readable } from 'stream';
-import { pipeline } from 'stream/promises';
-import { firstValueFrom } from 'rxjs';
-
 
 const DEFAULT_LANGUAGE = 'fra';
+const TIMEOUT = 110_000; // sous le proxy_read_timeout de nginx (120 s)
 
 @Injectable()
 export class ImageToTextService {
   private logger = new Logger(ImageToTextService.name);
 
-  constructor(private readonly http: HttpService) {}
-
-  async downloadTrainedData(lang: string): Promise<void> {
-  const target = resolvePath(DATA_FOLDER, `traineddata/${lang}.traineddata`);
-  // const temp = `${target}.part`;
-  await mkdir(dirname(target), { recursive: true });
-
-  const { data } = await firstValueFrom(
-    this.http.get<Readable>(
-      `https://github.com/tesseract-ocr/tessdata/raw/4.00/${lang}.traineddata`,
-      { responseType: 'stream' },
-    ),
-  );
-
-  try {
-    await pipeline(data, createWriteStream(target));
-  } catch (error) {
-    // await rm(temp, { force: true });
-    throw error;
-  }
-}
-
-  // async ensureTrainedData(lang: string): Promise<void> {
-  //   return new Promise<void>((resolve, reject) => {
-  //     // Implement logic to ensure the OCR model is trained and ready
-  //     const trainedDataExists = existsSync(
-  //       resolvePath(DATA_FOLDER, `traineddata/${DEFAULT_LANGUAGE}.traineddata`),
-  //     );
-  //     if (!trainedDataExists) {
-  //       return this.downloadTrainedData(lang).then(resolve).catch(reject);
-  //     } else {
-  //       resolve();
-  //     }
-  //   });
-  // }
-
   async convertImageToText(
     imagePath: string,
     language: string = DEFAULT_LANGUAGE,
   ): Promise<RecipeDto> {
-    // await this.ensureTrainedData(language);
     const scriptPath = resolvePath(
       'dist',
       'services',
@@ -67,24 +24,31 @@ export class ImageToTextService {
 
     const child = fork(scriptPath, [imagePath, language], {
       cwd: DATA_FOLDER,
+      stdio: ['ignore', 'inherit', 'pipe', 'ipc'],
+      timeout: TIMEOUT,
+    });
+
+    // Garde la fin de stderr : un plantage natif n'écrit que là
+    let stderr = '';
+    child.stderr?.on('data', (chunk: Buffer) => {
+      process.stderr.write(chunk);
+      stderr = (stderr + chunk.toString()).slice(-2000);
     });
 
     return new Promise<RecipeDto>((resolve, reject) => {
-      child.on('message', (resultat: { json: string }) => {
-        if (resultat?.json) {
-          this.logger.log('Received data from worker:', resultat.json);
-          resolve(JSON.parse(resultat.json));
+      child.on('message', (result: { json?: string; error?: string }) => {
+        if (result.json) {
+          resolve(JSON.parse(result.json));
         } else {
-          reject(new Error('No data received from worker'));
+          reject(new Error(result.error ?? 'No data received from worker'));
         }
       });
-      child.on('error', (err) => {
-        reject(err);
-      });
-      child.on('exit', (code) => {
-        if (code !== 0) {
-          reject(new Error(`Worker exited with code ${code}`));
-        }
+      child.on('error', reject);
+      // Sans effet si la promesse est déjà résolue
+      child.on('close', (code, signal) => {
+        const reason = signal ? `signal ${signal}` : `code ${code}`;
+        this.logger.log(`Worker closed with ${reason}`);
+        reject(new Error(`Worker stopped with ${reason}. ${stderr}`));
       });
     });
   }

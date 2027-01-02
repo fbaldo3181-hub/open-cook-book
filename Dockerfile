@@ -27,7 +27,7 @@ RUN npm ci --omit=dev
 # --- Image finale ---
 FROM node:24-alpine
 RUN apk add --no-cache nginx su-exec tini
-RUN mkdir -p /app/data/photo /app/data/traineddata && chown -R node:node /app/data
+RUN mkdir -p /app/data/photo && chown -R node:node /app/data
 ENV NODE_ENV=production PORT=8098
 WORKDIR /app
 
