@@ -15,7 +15,7 @@ try {
   scribe.opt.progressHandler = (msg: ProgressMessage) => {
     logger.log('OCR Progress: ' + msg.type, msg.info);
   };
-  scribe.opt.langPath = `traineddata/${language}.traineddata`;
+//   scribe.opt.langPath = `traineddata`;
   doc = await scribe.openDocument([filePath]);
   await doc.recognize({ langs: [language] });
   const page = doc.getPage(0);

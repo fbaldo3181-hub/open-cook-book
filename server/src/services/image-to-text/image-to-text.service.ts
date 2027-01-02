@@ -39,25 +39,25 @@ export class ImageToTextService {
   }
 }
 
-  async ensureTrainedData(lang: string): Promise<void> {
-    return new Promise<void>((resolve, reject) => {
-      // Implement logic to ensure the OCR model is trained and ready
-      const trainedDataExists = existsSync(
-        resolvePath(DATA_FOLDER, `traineddata/${DEFAULT_LANGUAGE}.traineddata`),
-      );
-      if (!trainedDataExists) {
-        return this.downloadTrainedData(lang).then(resolve).catch(reject);
-      } else {
-        resolve();
-      }
-    });
-  }
+  // async ensureTrainedData(lang: string): Promise<void> {
+  //   return new Promise<void>((resolve, reject) => {
+  //     // Implement logic to ensure the OCR model is trained and ready
+  //     const trainedDataExists = existsSync(
+  //       resolvePath(DATA_FOLDER, `traineddata/${DEFAULT_LANGUAGE}.traineddata`),
+  //     );
+  //     if (!trainedDataExists) {
+  //       return this.downloadTrainedData(lang).then(resolve).catch(reject);
+  //     } else {
+  //       resolve();
+  //     }
+  //   });
+  // }
 
   async convertImageToText(
     imagePath: string,
     language: string = DEFAULT_LANGUAGE,
   ): Promise<RecipeDto> {
-    await this.ensureTrainedData(language);
+    // await this.ensureTrainedData(language);
     const scriptPath = resolvePath(
       'dist',
       'services',
