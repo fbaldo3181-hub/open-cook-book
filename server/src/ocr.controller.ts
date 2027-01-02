@@ -12,7 +12,6 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseRecipe } from './recipe/recipe.parser.js';
 import type { Language } from './recipe/languages.js';
 import { RecipeService } from './recipe/recipe.service.js';
 import { ImageToTextService } from './services/image-to-text/image-to-text.service.js';
@@ -21,6 +20,8 @@ import { EXTENSIONS } from './constants.js';
 
 @Controller('ocr')
 export class OcrController {
+  private logger = new Logger(OcrController.name)
+
   constructor(
     private readonly ocrService: ImageToTextService,
     private readonly recipeService: RecipeService,
@@ -28,7 +29,6 @@ export class OcrController {
 
   @Post()
   @UseInterceptors(
-    // Sans option "storage", Multer garde le fichier en mémoire (file.buffer)
     FileInterceptor('image', {
       limits: { fileSize: 10 * 1024 * 1024, files: 1 },
     }),
@@ -51,11 +51,9 @@ export class OcrController {
       const path = join(dir, `image${extension}`);
       await writeFile(path, file.buffer);
 
-      const page = await this.ocrService.convertImageToText(path, language);
-      dto = parseRecipe(page, language);
+      dto = await this.ocrService.convertImageToText(path, language);
     } catch (error) {
-      console.error(error);
-      Logger.error((error as Error).message);
+      this.logger.error((error as Error).message);
       throw new InternalServerErrorException(
         "Erreur lors de l'extraction du texte " +
           join(dir, `image${extension}`),
@@ -67,8 +65,7 @@ export class OcrController {
     try {
       return this.recipeService.create(dto as RecipeDto);
     } catch (error) {
-      console.error(error);
-      Logger.error((error as Error).message);
+      this.logger.error((error as Error).message);
       throw new InternalServerErrorException(
         'Erreur lors de la création de la recette',
       );

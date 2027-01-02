@@ -1,3 +1,4 @@
+// @ts-nocheck
 declare module 'scribe.js-ocr';
 
 export type Style = {
