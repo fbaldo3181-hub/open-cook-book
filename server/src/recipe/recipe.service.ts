@@ -279,7 +279,10 @@ export class RecipeService {
         'A record with the same unique value already exists',
       );
     }
-    Logger.error('Database error: ' + (error as DrizzleQueryError).cause?.message, context);
+    Logger.error(
+      'Database error: ' + (error as DrizzleQueryError).cause?.message,
+      context,
+    );
     throw new InternalServerErrorException((error as Error).message);
   }
 

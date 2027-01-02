@@ -17,8 +17,6 @@ import { RecipeController } from './recipe/recipe.controller.js';
 import { AppController } from './app.controller.js';
 import { relations } from './database/relations.js';
 import { FileService } from './services/file/file.service.js';
-import { ImageToTextService } from './services/image-to-text/image-to-text.service.js';
-import { OcrController } from './ocr.controller.js';
 
 async function createDrizzleConfig() {
   try {
@@ -58,7 +56,7 @@ async function createDrizzleConfig() {
       },
     }),
   ],
-  controllers: [AppController, RecipeController, OcrController],
-  providers: [AppService, FileService, RecipeService, ImageToTextService],
+  controllers: [AppController, RecipeController],
+  providers: [AppService, FileService, RecipeService],
 })
 export class AppModule {}
