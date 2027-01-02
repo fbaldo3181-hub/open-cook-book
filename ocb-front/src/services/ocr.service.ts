@@ -10,11 +10,11 @@ const CODES: Record<string, Language> = {
 
 export async function readRecipe(image: File, locale: string): Promise<RecipeDraft> {
   const language = CODES[locale] ?? 'eng'
-  // @ts-ignore
-  const scribe: any = (await import('scribe.js-ocr')).default
+  // @ts-expect-error scribe.js-ocr has no types
+  const scribe = (await import('scribe.js-ocr')).default
   scribe.opt.workerN = 1
 
-  let doc: any
+  let doc;
   try {
     doc = await scribe.openDocument([image])
     await doc.recognize({ langs: [language], mode: 'speed' })
