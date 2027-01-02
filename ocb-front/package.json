@@ -18,6 +18,7 @@
   "dependencies": {
     "flowbite": "^4.0.2",
     "flowbite-vue": "^0.5.0",
+    "scribe.js-ocr": "^0.20.0",
     "vue": "^3.5.47",
     "vue-i18n": "^11.7.3",
     "vue-router": "^5.6.1"
