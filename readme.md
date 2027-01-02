@@ -58,7 +58,7 @@ services:
     image: open-cook-book/open-cook-book:dev
     network_mode: host
     volumes:
-      - /volume1/Docker/open-cook-book/data:/data
+      - /volume1/Docker/open-cook-book/data:/app/data
     restart: unless-stopped
 ```
 
