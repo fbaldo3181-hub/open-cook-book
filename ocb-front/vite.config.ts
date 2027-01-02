@@ -15,6 +15,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@scribe.js/canvas': fileURLToPath(new URL('./canvas-stub.js', import.meta.url)),
     },
   },
+  worker: { format: 'es' },
+  optimizeDeps: { exclude: ['scribe.js-ocr'] },
 })

@@ -1,11 +1,22 @@
-import { Difficulty } from '../constants.js';
-import type { PageLike } from '../interfaces.js';
 import { LANGUAGES, type Language, type LanguagePack } from './languages.js';
+
+export interface PageLike {
+  lines: {
+    bbox: { left: number; top: number; bottom: number };
+    words: { text: string }[];
+  }[];
+}
+
+export enum Difficulty {
+  EASY = 'Facile',
+  MEDIUM = 'Moyen',
+  HARD = 'Difficile',
+}
 
 export type StepSection = 'preparation' | 'cooking' | 'steps';
 
 export interface Ingredient {
-  quantity: number | null;
+  quantity: number | undefined;
   unit: string | null;
   name: string;
   raw: string;
@@ -82,13 +93,13 @@ function toMinutes(value: string, rules: Rules): number | null {
 
 function parseIngredient(raw: string, rules: Rules): Ingredient {
   let rest = raw.normalize('NFC');
-  let quantity: number | null = null;
+  let quantity: number | undefined;
   let unit: string | null = null;
 
   const q = rest.match(/^(\d+\/\d+|\d+(?:[.,]\d+)?)\s*/);
   if (q) {
-    const [a, b] = q[1].replace(',', '.').split('/').map(Number);
-    quantity = b ? a / b : a;
+    const [a, b] = q[1]!.replace(',', '.').split('/').map(Number);
+    quantity = b ? a! / b : a;
     rest = rest.slice(q[0].length);
     const u = fold(rest).match(rules.unit);
     if (u) {
@@ -143,19 +154,19 @@ export function parseRecipe(
     // "Préparation : 1mn" / "Cuisson 5mn" : une durée
     const prep = key.match(rules.preparationTime);
     if (prep) {
-      recipe.preparationTime = toMinutes(prep[1], rules);
+      recipe.preparationTime = toMinutes(prep[1]!, rules);
       continue;
     }
     const cook = key.match(rules.cookingTime);
     if (cook) {
-      recipe.cookingTime = toMinutes(cook[1], rules);
+      recipe.cookingTime = toMinutes(cook[1]!, rules);
       continue;
     }
 
     // "Ingrédients :", "Préparation :" : un titre de section
     const header = key.match(rules.header);
     if (header) {
-      const title = header[1].replace(/\s/g, '');
+      const title = header[1]!.replace(/\s/g, '');
       section = (
         Object.keys(rules.sections) as (keyof Rules['sections'])[]
       ).find((name) =>
