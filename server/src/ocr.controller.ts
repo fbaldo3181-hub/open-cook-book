@@ -12,7 +12,6 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Language } from './recipe/languages.js';
 import { RecipeService } from './recipe/recipe.service.js';
 import { ImageToTextService } from './services/image-to-text/image-to-text.service.js';
 import { RecipeDto } from './dto/recipe.dto.js';
@@ -35,7 +34,7 @@ export class OcrController {
   )
   async extractText(
     @UploadedFile() file?: Express.Multer.File,
-    @Query('lang') language?: Language,
+    @Query('lang') language?: string,
   ) {
     if (!file) {
       throw new BadRequestException('Aucun fichier reçu (champ "image")');

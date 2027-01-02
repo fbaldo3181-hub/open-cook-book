@@ -48,7 +48,7 @@ export interface RecipeDraft {
   title: string
   preparationTime: number | null
   cookingTime: number | null
-  ingredients: { name: string; quantity: number | null; unit: string }[]
+  ingredients: { name: string; quantity: number | undefined; unit: string }[]
   steps: { position: number; text: string }[]
 }
 

@@ -3,8 +3,10 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { FwbAlert, FwbFileInput, FwbSpinner } from 'flowbite-vue'
 import { apiService } from '@/services/api.service'
+import { readRecipe } from '@/services/ocr.service'
 
 import { useI18n } from 'vue-i18n'
+const { locale } = useI18n()
 
 const { t } = useI18n()
 const MAX_SIZE = 5 * 1024 * 1024
@@ -26,7 +28,9 @@ async function send(file: File | File[] | null) {
   sending.value = true
   error.value = ''
   try {
-    const { id } = await apiService.importFromImage(mainFile, controller.signal)
+    console.log('Sending file for OCR... ', locale.value)
+    const draft = await readRecipe(mainFile, locale.value)
+    const { id } = await apiService.createRecipe(draft)
     await router.replace({ name: 'recipe', params: { id } })
   } catch {
     if (!controller.signal.aborted) error.value = 'errors.create'
