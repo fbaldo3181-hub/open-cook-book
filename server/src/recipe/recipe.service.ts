@@ -25,6 +25,7 @@ import { RecipeDto } from '../dto/recipe.dto.js';
 import { IngredientsQuantityDto } from '../dto/ingredientQuantity.dto.js';
 import { type Database } from '../database/database.js';
 import { RecipeWithRelations } from '../interfaces.js';
+import { DrizzleQueryError } from 'drizzle-orm/errors';
 
 /** La base ou une transaction en cours */
 type Executor =
@@ -278,7 +279,10 @@ export class RecipeService {
         'A record with the same unique value already exists',
       );
     }
-    Logger.error((error as Error).stack, context);
+    Logger.error(
+      'Database error: ' + (error as DrizzleQueryError).cause?.message,
+      context,
+    );
     throw new InternalServerErrorException((error as Error).message);
   }
 

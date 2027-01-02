@@ -31,8 +31,8 @@ export const units = sqliteTable('unit', {
 export const recipes = sqliteTable('recipe', {
   id: integer().primaryKey({ autoIncrement: true }),
   title: text('title').notNull().unique(),
-  preparationTime: integer('preparationTime').notNull(),
-  cookingTime: integer('cookingTime').notNull(),
+  preparationTime: integer('preparationTime').default(0),
+  cookingTime: integer('cookingTime').default(0),
   difficulty: text('difficulty').$type<Difficulty>(),
   ...timestamps,
 });
@@ -75,8 +75,3 @@ export type Unit = typeof units.$inferSelect;
 export type Recipe = typeof recipes.$inferSelect;
 export type IngredientsQuantity = typeof ingredientsQuantities.$inferSelect;
 export type Timestamps = typeof timestamps;
-
-export const settings = sqliteTable('settings', {
-  id: integer().primaryKey({ autoIncrement: true }),
-  language: text('language'),
-});
